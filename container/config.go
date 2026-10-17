@@ -25,6 +25,9 @@ type AppConfig struct {
 	OAuthYandexSecret string `app_config:"OAUTH_SECRET_YANDEX"`
 	OAuthVkID         string `app_config:"OAUTH_CLIENT_ID_VK"`
 	OAuthVkSecret     string `app_config:"OAUTH_SECRET_VK"`
+
+	GearmanHost string `app_config:"GEARMAN_HOST"`
+	GearmanPort int    `app_config:"GEARMAN_PORT"`
 }
 
 var cnf AppConfig

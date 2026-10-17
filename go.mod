@@ -8,6 +8,7 @@ require (
 	github.com/go-chi/chi/v5 v5.2.5
 	github.com/go-sql-driver/mysql v1.9.3
 	github.com/gookit/ini/v2 v2.3.2
+	github.com/mikespook/gearman-go v0.0.0-20260906070323-53a3dd1cd6d0
 	github.com/prometheus/client_golang v1.23.2
 	github.com/speps/go-hashids/v2 v2.0.1
 	github.com/xelbot/reverse v1.0.0
