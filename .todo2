@@ -241,7 +241,7 @@
           "completion": 1721496271
         },
         {
-          "text": "Retry (by qeue), duplicate error",
+          "text": "Retry (by queue), duplicate error",
           "priority": "medium",
           "creation": 1774671622
         }
@@ -1101,6 +1101,23 @@
       "text": "Limit comments depth",
       "priority": "medium",
       "creation": 1747166895
+    },
+    {
+      "text": "Background tasks",
+      "priority": "medium",
+      "creation": 1792251191,
+      "tasks": [
+        {
+          "text": "Save tracking",
+          "priority": "medium",
+          "creation": 1792251213
+        },
+        {
+          "text": "Ping geo-location",
+          "priority": "medium",
+          "creation": 1792251225
+        }
+      ]
     }
   ]
 }
