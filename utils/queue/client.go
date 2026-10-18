@@ -1,20 +1,39 @@
-package gearman
+package queue
 
 import (
-	"github.com/mikespook/gearman-go/client"
+	"log"
+
+	grm "github.com/mikespook/gearman-go/client"
+)
+
+const (
+	TaskTrackingActivity = "tracking_activity"
 )
 
 type Client struct {
-	c *client.Client
+	c      *grm.Client
+	logger *log.Logger
 }
 
-func New(addr string) (*Client, error) {
-	c, err := client.New("tcp", addr)
+func New(addr string, logger *log.Logger) (*Client, error) {
+	c, err := grm.New("tcp", addr)
 	if err != nil {
 		return nil, err
 	}
 
 	return &Client{
-		c: c,
+		c:      c,
+		logger: logger,
 	}, nil
+}
+
+func (c *Client) Close() error {
+	return c.c.Close()
+}
+
+func (c *Client) Put(taskName string, data []byte) error {
+	c.logger.Printf("[Queue] put %s data: %s\n", taskName, data)
+	_, err := c.c.DoBg(taskName, data, grm.JobNormal)
+
+	return err
 }

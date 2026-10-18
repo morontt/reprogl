@@ -1,7 +1,7 @@
 package tracking
 
 import (
-	"errors"
+	"encoding/json"
 	"fmt"
 	"net"
 	"net/http"
@@ -13,6 +13,7 @@ import (
 	"xelbot.com/reprogl/container"
 	"xelbot.com/reprogl/models"
 	"xelbot.com/reprogl/models/repositories"
+	"xelbot.com/reprogl/utils/queue"
 	trackmodels "xelbot.com/reprogl/utils/tracking/models"
 )
 
@@ -48,29 +49,8 @@ func CreateActivity(req *http.Request) *trackmodels.Activity {
 }
 
 func SaveActivity(activity *trackmodels.Activity, app *container.Application) {
-	var (
-		userAgentId int
-	)
-
 	if activity.IsInternalRequest() && activity.Status == http.StatusOK {
 		return
-	}
-
-	repo := repositories.TrackingRepository{DB: app.DB}
-	agent, err := repo.GetAgentByHash(container.MD5(activity.UserAgent))
-	if err != nil {
-		if errors.Is(err, models.RecordNotFound) {
-			userAgentId, err = repo.SaveTrackingAgent(activity)
-			if err != nil {
-				app.LogError(err)
-				return
-			}
-		} else {
-			app.LogError(err)
-			return
-		}
-	} else {
-		userAgentId = agent.ID
 	}
 
 	location, err := findLocationByIP(activity.Addr, app)
@@ -89,14 +69,16 @@ func SaveActivity(activity *trackmodels.Activity, app *container.Application) {
 	if !trackingCache.Has(activity.FingerPrint) ||
 		activity.Status != http.StatusOK ||
 		(activity.Method != "GET" && !activity.IsJS) {
-		err = repo.SaveTracking(activity, userAgentId)
+
+		jsonBody, err := json.Marshal(activity)
 		if err != nil {
 			app.LogError(err)
+			return
+		}
 
-			ipKey := ipAddrKey(activity.Addr)
-			cache := app.GetIntCache()
-			cache.Delete(ipKey)
-
+		err = app.Queue.Put(queue.TaskTrackingActivity, jsonBody)
+		if err != nil {
+			app.LogError(err)
 			return
 		}
 

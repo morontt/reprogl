@@ -42,6 +42,7 @@ func main() {
 	}
 
 	handleError(app.SetupDatabase(), errorLog)
+	handleError(app.SetupQueue(), errorLog)
 	app.SetupMetrics()
 
 	router := getRoutes(app)

@@ -12,6 +12,7 @@ import (
 	"github.com/xelbot/yetacache"
 	"xelbot.com/reprogl/utils/database"
 	"xelbot.com/reprogl/utils/metrics"
+	"xelbot.com/reprogl/utils/queue"
 )
 
 var Version string
@@ -25,6 +26,7 @@ type Application struct {
 	ErrorLog *log.Logger
 	InfoLog  *log.Logger
 	DB       *database.DB
+	Queue    *queue.Client
 
 	Metrics *metrics.Metrics
 
@@ -123,6 +125,12 @@ func (app *Application) Stop() error {
 		return err
 	}
 	app.InfoLog.Print("The database connection is closed")
+
+	err = app.Queue.Close()
+	if err != nil {
+		return err
+	}
+	app.InfoLog.Print("The queue connection is closed")
 
 	return nil
 }
