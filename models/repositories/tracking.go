@@ -3,11 +3,11 @@ package repositories
 import (
 	"database/sql"
 	"errors"
+	"time"
 
 	"github.com/doug-martin/goqu/v9"
 	"xelbot.com/reprogl/container"
 	"xelbot.com/reprogl/models"
-	"xelbot.com/reprogl/utils"
 	"xelbot.com/reprogl/utils/database"
 	trackmodels "xelbot.com/reprogl/utils/tracking/models"
 )
@@ -78,17 +78,14 @@ func (tr *TrackingRepository) SaveTracking(activity *trackmodels.Activity, agent
 		"status_code": activity.Status,
 		"duration":    activity.Duration.Microseconds(),
 
-		"time_created": activity.Time.Format("2006-01-02 15:04:05.000"),
+		"time_created": time.Time(activity.Time).Format("2006-01-02 15:04:05.000"),
 	}
 
 	if agentId > 0 {
 		data["user_agent_id"] = agentId
 	}
-	if activity.ArticleId > 0 {
-		data["post_id"] = activity.ArticleId
-	} else {
-		data["request_uri"] = utils.EllipticalTruncate(activity.RequestedURI, 128)
-	}
+
+	data["request_uri"] = activity.RequestedURI
 
 	if activity.LocationID > 0 {
 		data["ip_long"] = activity.LocationID

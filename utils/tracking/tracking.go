@@ -13,13 +13,12 @@ import (
 	"xelbot.com/reprogl/container"
 	"xelbot.com/reprogl/models"
 	"xelbot.com/reprogl/models/repositories"
+	"xelbot.com/reprogl/utils"
 	"xelbot.com/reprogl/utils/queue"
 	trackmodels "xelbot.com/reprogl/utils/tracking/models"
 )
 
 var (
-	regexpArticle  = regexp.MustCompile(`^\/(?:trk|article)\/(?P<slug>[^/?#]+)`)
-	slugIndex      = regexpArticle.SubexpIndex("slug")
 	trackingCache  *yetacache.Cache[string, int8]
 	regexpVersions = regexp.MustCompile(`(.*\/\d+\.\d+\.)\d+\.\d+$`)
 )
@@ -35,11 +34,11 @@ func CreateActivity(req *http.Request) *trackmodels.Activity {
 	}
 
 	activity := &trackmodels.Activity{
-		Time:         time.Now(),
+		Time:         utils.MicroTime(time.Now()),
 		IsCDN:        container.IsCDN(req),
 		Addr:         ip,
 		UserAgent:    callousVersions(req.UserAgent()),
-		RequestedURI: req.URL.RequestURI(),
+		RequestedURI: utils.EllipticalTruncate(req.URL.RequestURI(), 128),
 		Method:       req.Method,
 	}
 
@@ -56,12 +55,6 @@ func SaveActivity(activity *trackmodels.Activity, app *container.Application) {
 	location, err := findLocationByIP(activity.Addr, app)
 	if err == nil {
 		activity.LocationID = location.ID
-	}
-
-	matches := regexpArticle.FindStringSubmatch(activity.RequestedURI)
-	if matches != nil {
-		articleRepo := repositories.ArticleRepository{DB: app.DB}
-		activity.ArticleId = articleRepo.GetIdBySlug(matches[slugIndex])
 	}
 
 	activity.IsJS = strings.HasPrefix(activity.RequestedURI, "/trk/")

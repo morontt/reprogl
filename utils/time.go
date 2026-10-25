@@ -2,6 +2,8 @@ package utils
 
 import "time"
 
+type MicroTime time.Time
+
 func RuMonthName(m time.Month, genitive bool) (res string) {
 	months := []string{
 		"Янв",
@@ -26,4 +28,10 @@ func RuMonthName(m time.Month, genitive bool) (res string) {
 	}
 
 	return months[int(m)-1]
+}
+
+func (mt MicroTime) MarshalText() ([]byte, error) {
+	t := time.Time(mt)
+
+	return []byte(t.Format("2006-01-02T15:04:05.999999Z07:00")), nil
 }

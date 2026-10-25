@@ -4,21 +4,22 @@ import (
 	"net"
 	"strings"
 	"time"
+
+	"xelbot.com/reprogl/utils"
 )
 
 type Activity struct {
-	Addr         net.IP        `json:"ip_addr"`
-	UserAgent    string        `json:"user_agent"`
-	RequestedURI string        `json:"url"`
-	Time         time.Time     `json:"time"`
-	IsCDN        bool          `json:"is_cdn"`
-	Status       int           `json:"status"`
-	FingerPrint  string        `json:"-"`
-	LocationID   int           `json:"location_id,omitempty"`
-	Duration     time.Duration `json:"duration"`
-	Method       string        `json:"method"`
-	ArticleId    int           `json:"article_id,omitempty"`
-	IsJS         bool          `json:"is_js,omitempty"`
+	Addr         net.IP          `json:"ip_addr"`
+	UserAgent    string          `json:"user_agent"`
+	RequestedURI string          `json:"url"`
+	Time         utils.MicroTime `json:"time"`
+	IsCDN        bool            `json:"is_cdn"`
+	Status       int             `json:"status"`
+	FingerPrint  string          `json:"-"`
+	LocationID   int             `json:"location_id,omitempty"`
+	Duration     time.Duration   `json:"duration"`
+	Method       string          `json:"method,omitempty"`
+	IsJS         bool            `json:"is_js,omitempty"`
 }
 
 func (a *Activity) IsBot() bool {
