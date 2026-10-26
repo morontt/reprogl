@@ -91,20 +91,6 @@ func SendComment(comment CommentDTO) (*CreateCommentResponse, error) {
 	return &result, nil
 }
 
-func PingGeolocation() error {
-	request, err := http.NewRequest(http.MethodPost, apiURL()+"/api/comments/geo-location", http.NoBody)
-	if err != nil {
-		return err
-	}
-
-	_, err = send(request)
-	if err != nil {
-		return err
-	}
-
-	return nil
-}
-
 func RefreshComment(id int) (*CreatedCommentDTO, error) {
 	request, err := http.NewRequest(http.MethodGet, apiURL()+"/api/comments/"+strconv.Itoa(id), http.NoBody)
 	if err != nil {
