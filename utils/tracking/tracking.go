@@ -2,6 +2,7 @@ package tracking
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net"
 	"net/http"
@@ -94,6 +95,16 @@ func findLocationByIP(ip net.IP, app *container.Application) (*models.Geolocatio
 	geolocationRepo := repositories.GeolocationRepository{DB: app.DB}
 	location, err := geolocationRepo.FindByIP(ip)
 	if err != nil {
+		if errors.Is(err, models.RecordNotFound) {
+			err2 := app.Queue.Put(
+				queue.TaskCheckGeoLocation,
+				fmt.Appendf(make([]byte, 0), "{\"ip\":\"%s\"}", ip.String()),
+			)
+			if err2 != nil {
+				app.LogError(err2)
+			}
+		}
+
 		return nil, err
 	}
 

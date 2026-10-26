@@ -8,6 +8,7 @@ import (
 
 const (
 	TaskTrackingActivity = "tracking_activity"
+	TaskCheckGeoLocation = "check_geolocation"
 )
 
 type Client struct {
