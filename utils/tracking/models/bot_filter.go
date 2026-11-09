@@ -87,7 +87,7 @@ var (
 	regexpHotJava = regexp.MustCompile(`^hotjava/\d+\.[\d\._]+/jre[\d\._x]+$`)
 )
 
-func isBot(agent string) bool {
+func IsBot(agent string) bool {
 	agent = strings.ToLower(agent)
 	for _, substring := range engines {
 		if strings.Contains(agent, substring) {

@@ -126,7 +126,7 @@ func TestBotFilter(t *testing.T) {
 
 	for idx, item := range tests {
 		t.Run(strconv.Itoa(idx), func(t *testing.T) {
-			res := isBot(item.name)
+			res := IsBot(item.name)
 
 			if res != item.want {
 				t.Errorf("%s : got %t; want %t", item.name, res, item.want)

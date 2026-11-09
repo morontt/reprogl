@@ -20,10 +20,7 @@ type Activity struct {
 	Duration     time.Duration   `json:"duration"`
 	Method       string          `json:"method,omitempty"`
 	IsJS         bool            `json:"is_js,omitempty"`
-}
-
-func (a *Activity) IsBot() bool {
-	return isBot(a.UserAgent)
+	IsBot        bool            `json:"is_bot,omitempty"`
 }
 
 func (a *Activity) IsInternalRequest() bool {

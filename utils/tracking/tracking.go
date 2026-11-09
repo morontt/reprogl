@@ -41,6 +41,7 @@ func CreateActivity(req *http.Request) *trackmodels.Activity {
 		UserAgent:    callousVersions(req.UserAgent()),
 		RequestedURI: utils.EllipticalTruncate(req.URL.RequestURI(), 128),
 		Method:       req.Method,
+		IsBot:        trackmodels.IsBot(req.UserAgent()),
 	}
 
 	setupBrowserPassiveFingerprint(req, activity)
