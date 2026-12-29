@@ -10,6 +10,8 @@ var engines = []string{
 	"spider",
 	"crawler",
 	"scan",
+	"check",
+	"research",
 	"aport",
 	"rambler",
 	"yahoo",
