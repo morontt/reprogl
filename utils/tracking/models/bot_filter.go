@@ -12,6 +12,7 @@ var engines = []string{
 	"scan",
 	"check",
 	"research",
+	"audit",
 	"aport",
 	"rambler",
 	"yahoo",
